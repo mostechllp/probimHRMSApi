@@ -18,7 +18,7 @@ return new class extends Migration {
             $table->string('screenshot')->nullable();
             $table->string('notes')->nullable();
             $table->enum('priority', ['low', 'medium', 'high', 'urgent'])->default('medium');
-            $table->enum('status', ['open', 'inprogress', 'closed', 'reopen'])->default('open');
+            $table->enum('status', ['open', 'inprogress', 'closed', 'reopen', 'resolved'])->default('open');
             $table->timestamps();
             $table->softDeletes();
         });

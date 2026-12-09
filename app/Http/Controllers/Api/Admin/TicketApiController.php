@@ -56,6 +56,7 @@ class TicketApiController extends ApiController
                 'inprogress' => $tickets->where('status', 'inprogress')->count(),
                 'closed' => $tickets->where('status', 'closed')->count(),
                 'reopen' => $tickets->where('status', 'reopen')->count(),
+                'resolved' => $tickets->where('status', 'resolved')->count()
             ],
             'by_priority' => [
                 'low' => $tickets->where('priority', 'low')->count(),
@@ -95,7 +96,7 @@ class TicketApiController extends ApiController
             'module_id' => 'nullable|integer|exists:modules,id',
             'title' => 'nullable|string|max:255',
             'description' => 'nullable|string',
-            'status' => 'nullable|in:open,inprogress,closed,reopen',
+            'status' => 'nullable|in:open,inprogress,closed,reopen,resolved',
             'priority' => 'nullable|in:low,medium,high,urgent',
             'screenshot' => 'nullable|file|mimes:jpg,jpeg,png,gif|max:5120',
         ]);
@@ -117,7 +118,7 @@ class TicketApiController extends ApiController
     public function updateStatus(Request $request, $id): JsonResponse
     {
         $request->validate([
-            'status' => 'required|in:open,inprogress,closed,reopen',
+            'status' => 'required|in:open,inprogress,closed,reopen,resolved',
             'notes' => 'nullable'
         ]);
 
